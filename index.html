@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冯宇豪 — 智能机器人 · 个人主页</title>
+<style>
+/* ========== 全局变量 & 重置 ========== */
+:root {
+  --orange: #FF6B35;
+  --orange-light: #F7931E;
+  --blue: #00C6FF;
+  --blue-dark: #0072FF;
+  --purple: #7C3AED;
+  --bg: #F8F9FA;
+  --card: #FFFFFF;
+  --text: #1A1A2E;
+  --text-secondary: #6B7280;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========== HERO 区 ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--blue));
+  padding: 3px;
+  margin: 0 auto 20px;
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+.hero-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange-light), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+@keyframes avatarPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+  50% { box-shadow: 0 0 0 20px rgba(255,107,53,0); }
+}
+
+.hero-name {
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--orange), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 3vw, 20px);
+  color: var(--text-secondary);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.hero-subtitle .typing-text {
+  background: linear-gradient(135deg, var(--orange-light), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  background: var(--orange);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-buttons {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255,107,53,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255,107,53,0.45);
+}
+
+.btn-outline {
+  background: var(--card);
+  color: var(--orange);
+  border: 2px solid var(--orange);
+}
+
+.btn-outline:hover {
+  background: var(--orange);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  animation: bounceDown 2s ease-in-out infinite;
+}
+
+.scroll-hint span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.scroll-hint .arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+  transform: rotate(45deg);
+  margin: 0 auto;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ========== 主体容器 ========== */
+.main-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ========== 卡片网格 ========== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* ========== 卡片样式 ========== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-hover);
+  border-color: var(--orange);
+}
+
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.tag-orange { background: #FFF3E0; color: var(--orange); }
+.tag-blue   { background: #E0F7FA; color: var(--blue-dark); }
+.tag-purple { background: #F3E5F5; color: var(--purple); }
+.tag-green  { background: #E8F5E9; color: #2E7D32; }
+
+.card:hover .tag {
+  transform: scale(1.05);
+}
+
+.card-detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+}
+
+.card.expanded .card-detail {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+.card-detail ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card-detail li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.card-detail li:last-child { border-bottom: none; }
+
+.card-detail li::before {
+  content: '▸ ';
+  color: var(--orange);
+  font-size: 10px;
+}
+
+.card-toggle {
+  font-size: 12px;
+  color: var(--orange);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ========== 弹出浮层 (Modal) ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px;
+  max-width: 560px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f0f0f0;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--orange), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-body li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.modal-body li:last-child { border-bottom: none; }
+
+.modal-body li::before {
+  content: '▸ ';
+  color: var(--orange);
+}
+
+/* ========== 技能标签云 ========== */
+.skill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.skill-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(0,198,255,0.08));
+  border: 1px solid rgba(255,107,53,0.2);
+  transition: var(--transition);
+}
+
+.card:hover .skill-pill {
+  border-color: rgba(255,107,53,0.4);
+}
+
+.skill-pill:hover {
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  color: #fff;
+  border-color: transparent;
+  transform: scale(1.1);
+}
+
+/* ========== 联系方式卡 ========== */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.contact-icon {
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+}
+
+.copy-btn {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+.copy-btn.copied { background: #4CAF50; color: #fff; border-color: #4CAF50; }
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  z-index: 200;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ========== 页脚 ========== */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 640px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card { padding: 20px; }
+
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 200px; justify-content: center; }
+
+  .modal-box { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="hero-avatar">
+      <div class="hero-avatar-inner">冯</div>
+    </div>
+    <h1 class="hero-name">冯宇豪</h1>
+    <div class="hero-subtitle">
+      <span class="typing-text" id="typingText"></span>
+      <span class="cursor"></span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-primary" onclick="downloadResume()">📄 下载简历</a>
+      <a href="#contact" class="btn btn-outline">📧 联系我</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>向下探索</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ==================== 主体 ==================== -->
+<div class="main-container">
+
+  <!-- 第一行：教育背景 + 专业技能 -->
+  <div class="cards-grid">
+    <!-- 教育背景 -->
+    <div class="card" data-scroll>
+      <div class="card-icon">🎓</div>
+      <div class="card-title">教育背景</div>
+      <div class="card-subtitle">重庆邮电大学 · 智能机器人 · 本科</div>
+      <div class="card-subtitle" style="font-size:12px;">2024.09 —— 2028.06</div>
+      <div class="card-detail">
+        <ul>
+          <li>系统修习数电、模电、机械控制、单片机、电路设计等核心课程</li>
+          <li>结合课程设计、专业仿真及硬件实操项目，积累控制系统建模经验</li>
+          <li>具备扎实的仿真分析与电路调试经验，工程实操能力良好</li>
+        </ul>
+      </div>
+      <div class="card-toggle">点击展开详情 ▾</div>
+    </div>
+
+    <!-- 专业技能 -->
+    <div class="card" data-scroll data-modal="skills">
+      <div class="card-icon">💻</div>
+      <div class="card-title">专业技能</div>
+      <div class="card-subtitle">硬核技术 · 动手实操 · 统筹协作</div>
+      <div class="card-tags">
+        <span class="tag tag-orange">SolidWorks</span>
+        <span class="tag tag-blue">MATLAB</span>
+        <span class="tag tag-purple">CAD</span>
+        <span class="tag tag-green">单片机</span>
+        <span class="tag tag-orange">电路设计</span>
+        <span class="tag tag-blue">PD控制</span>
+      </div>
+      <div class="card-toggle">点击查看完整技能 →</div>
+    </div>
+  </div>
+
+  <!-- 第二行：项目经历 + 荣誉证书 -->
+  <div class="cards-grid">
+    <!-- 项目经历 -->
+    <div class="card" data-scroll data-modal="projects">
+      <div class="card-icon">🚀</div>
+      <div class="card-title">项目经历</div>
+      <div class="card-subtitle">2 项核心项目实践</div>
+      <div class="card-tags">
+        <span class="tag tag-orange">电路设计焊接</span>
+        <span class="tag tag-blue">数控工作台</span>
+      </div>
+      <div class="card-toggle">点击查看项目详情 →</div>
+    </div>
+
+    <!-- 荣誉证书 + 自我评价 -->
+    <div class="card" data-scroll data-modal="honors">
+      <div class="card-icon">🏆</div>
+      <div class="card-title">荣誉 & 自我评价</div>
+      <div class="card-subtitle">赛场荣誉 · 自我定位</div>
+      <div class="card-tags">
+        <span class="tag tag-orange">110米栏</span>
+        <span class="tag tag-blue">4×100接力</span>
+        <span class="tag tag-green">CET-4</span>
+      </div>
+      <div class="card-toggle">点击查看详情 →</div>
+    </div>
+  </div>
+
+  <!-- 第三行：在校经历 + 联系方式 -->
+  <div class="cards-grid">
+    <!-- 在校经历 -->
+    <div class="card" data-scroll data-modal="campus">
+      <div class="card-icon">👥</div>
+      <div class="card-title">在校经历</div>
+      <div class="card-subtitle">团学会兼职副书记 · 体育部负责人</div>
+      <div class="card-tags">
+        <span class="tag tag-purple">统筹管理</span>
+        <span class="tag tag-orange">活动落地</span>
+        <span class="tag tag-blue">团队协作</span>
+      </div>
+      <div class="card-toggle">点击查看经历详情 →</div>
+    </div>
+
+    <!-- 联系方式 -->
+    <div class="card" data-scroll id="contact">
+      <div class="card-icon">📬</div>
+      <div class="card-title">联系方式</div>
+      <div class="card-subtitle">欢迎随时联系交流</div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <span>17823049752</span>
+        <button class="copy-btn" onclick="copyText('17823049752', this)">复制</button>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <span style="font-size:13px;">1276529724@qq.com</span>
+        <button class="copy-btn" onclick="copyText('1276529724@qq.com', this)">复制</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  © 2026 冯宇豪 · 重庆邮电大学智能机器人专业 · 用心创造
+</div>
+
+<!-- ==================== 弹出浮层(Modal) ==================== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ==================== Toast ==================== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 粒子网络动画 ============ */
+(function() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles;
+  const PARTICLE_COUNT = 60;
+  const MAX_DIST = 120;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createParticles() {
+    particles = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2 + 1
+      });
+    }
+  }
+  createParticles();
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+
+      // 绘制粒子
+      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2);
+      gradient.addColorStop(0, 'rgba(255,107,53,0.6)');
+      gradient.addColorStop(1, 'rgba(0,198,255,0)');
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // 连线
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist / MAX_DIST) * 0.3;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(124,58,237,${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  window.addEventListener('resize', createParticles);
+})();
+
+/* ============ 打字机效果 ============ */
+(function() {
+  const phrases = ['智能机器人 · 动手创造 · 持续精进', '电路设计 · 系统仿真 · 工程落地', '团队协作 · 统筹执行 · 追求卓越'];
+  let phraseIdx = 0, charIdx = 0, isDeleting = false;
+  const el = document.getElementById('typingText');
+  const typeSpeed = 80, deleteSpeed = 40, pauseTime = 2000;
+
+  function tick() {
+    const current = phrases[phraseIdx];
+
+    if (!isDeleting) {
+      el.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        setTimeout(() => { isDeleting = true; tick(); }, pauseTime);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+
+    setTimeout(tick, isDeleting ? deleteSpeed : typeSpeed + Math.random() * 40);
+  }
+
+  tick();
+})();
+
+/* ============ 卡片滚动入场 ============ */
+(function() {
+  const cards = document.querySelectorAll('[data-scroll]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = (i % 2) * 0.1 + 's';
+    observer.observe(card);
+  });
+})();
+
+/* ============ 卡片点击展开/折叠 ============ */
+(function() {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      // 如果卡内有 modal 触发，由 modal 逻辑处理
+      if (this.dataset.modal) return;
+      // 复制按钮不触发展开
+      if (e.target.closest('.copy-btn')) return;
+      // 已经是 modal 卡的不处理（由 modal 逻辑处理）
+    });
+  });
+
+  // 带 card-detail 的卡片点击展开
+  document.querySelectorAll('.card .card-toggle').forEach(toggle => {
+    toggle.closest('.card').addEventListener('click', function(e) {
+      if (e.target.closest('.copy-btn')) return;
+      if (this.dataset.modal) return;
+      this.classList.toggle('expanded');
+      const toggleEl = this.querySelector('.card-toggle');
+      if (this.classList.contains('expanded')) {
+        toggleEl.textContent = '收起 ▴';
+      } else {
+        toggleEl.textContent = '点击展开详情 ▾';
+      }
+    });
+  });
+})();
+
+/* ============ Modal 弹出浮层 ============ */
+const modalData = {
+  skills: {
+    title: '专业技能',
+    items: [
+      '硬核技控：熟练运用 CAD、SolidWorks 进行绘图建模，完成气缸零件建模与整体装配图绘制，掌握机械结构设计基础、单片机与自动化核心理论',
+      '实操落地：熟悉电路设计、焊接与调试技术，具备扎实动手能力，可独立排查基础硬件故障',
+      '统筹执行：具备活动统筹、团队协调能力，擅长分工落地工作，执行力强，高效完成各项事务',
+      '抗压协作：自律踏实、心态沉稳，长期团队竞技经历塑造了优秀的抗压能力与团队协作素养',
+      '外语能力：已通过大学英语四级（CET-4），具备良好的英语读写能力，可读懂专业基础英文资料'
+    ]
+  },
+  projects: {
+    title: '项目经历',
+    items: [
+      '【电路设计焊接比赛】2024 — 至今：方案构思（依托智能机器人专业理论，独立完成电路方案构思、元器件选型与布局规划）→ 精细实操（严格遵循工艺标准完成电路焊接与组装，熟练使用实操工具）→ 故障调试（独立完成通电测试、故障排查与修复，快速解决基础电路问题）',
+      '【数控直线运动工作台控制系统设计】2024 — 至今：系统建模（完成机电系统参数建模，搭建二阶与三阶控制系统数学模型，熟练使用 SolidWorks）→ 仿真分析（使用 MATLAB 完成系统时域、频域仿真，分析增益对系统稳定性、响应速度的影响）→ 系统校正（独立设计 PD 校正环节，优化系统相位裕度，有效降低超调量）'
+    ]
+  },
+  honors: {
+    title: '荣誉 & 自我评价',
+    items: [
+      '🏅 重庆市大学生田径比赛：男子甲组 110 米栏第六名',
+      '🏅 重庆市大学生田径比赛：男子甲组 4×100 米接力第三名',
+      '🎖️ 通过大学英语四级（CET-4），具备良好的英语读写能力',
+      '——',
+      '智能机器人专业基础扎实，熟练掌握单片机、电路调试及 CAD、SolidWorks 建模等专业技能，具备赛事实操经验，动手落地能力较强。在校长期担任学生干部，拥有丰富的活动统筹与团队协作经验，执行力、沟通协调及抗压能力突出。个人作风自律踏实，热爱专业、善于学习钻研，能够快速适应职场节奏。'
+    ]
+  },
+  campus: {
+    title: '在校经历',
+    items: [
+      '【学院团学会兼职副书记】2025.09 — 至今：工作统筹（协助统筹团学会日常事务，对接各部门工作，梳理工作重点，把控整体推进节奏）→ 团队管控（负责人员调度与任务分配，跟进工作进度，协调解决各类工作问题）→ 活动落地（配合统筹学院文体、学风等各类活动，高效完成活动执行落地）',
+      '【学院团学会体育部负责人】2025.10 — 至今：赛事统筹（负责院内体育赛事筹备、运动员选拔与赛事报名工作，对接校级赛事安排）→ 后勤保障（全程负责赛事现场调度与后勤保障，妥善处理突发问题，积累了扎实的统筹管理与应急处置经验）'
+    ]
+  }
+};
+
+function openModal(key) {
+  const data = modalData[key];
+  if (!data) return;
+
+  document.getElementById('modalTitle').textContent = data.title;
+  const body = document.getElementById('modalBody');
+  body.innerHTML = data.items.map(item => {
+    if (item === '——') return '<hr style="border-color:#eee;margin:8px 0;">';
+    return `<li>${item}</li>`;
+  }).join('');
+
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// 绑定 modal 卡片点击
+document.querySelectorAll('[data-modal]').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if (e.target.closest('.copy-btn')) return;
+    openModal(this.dataset.modal);
+  });
+});
+
+// ESC 关闭
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ============ 复制功能 ============ */
+function copyText(text, btn) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showCopied(btn));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied(btn);
+  }
+}
+
+function showCopied(btn) {
+  const orig = btn.textContent;
+  btn.textContent = '✓ 已复制';
+  btn.classList.add('copied');
+  showToast('已复制到剪贴板 ✓');
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.classList.remove('copied');
+  }, 2000);
+}
+
+/* ============ Toast 提示 ============ */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+/* ============ 下载简历 ============ */
+function downloadResume() {
+  showToast('简历功能：请替换为实际的 PDF 文件链接');
+}
+
+/* ============ 响应式卡片延迟调整 ============ */
+window.addEventListener('resize', () => {
+  const cards = document.querySelectorAll('[data-scroll]');
+  const isMobile = window.innerWidth <= 640;
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = isMobile ? '0.05s' : (i % 2) * 0.1 + 's';
+  });
+});
+</script>
+
+</body>
+</html>

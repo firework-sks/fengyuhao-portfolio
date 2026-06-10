@@ -1,0 +1,88 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e6]: 冯
+      - heading "冯宇豪" [level=1] [ref=e7]
+      - generic [ref=e9]: 智能机器人 · 动手创造 · 持续精进
+      - generic [ref=e11]:
+        - link "📄 下载简历" [ref=e12] [cursor=pointer]:
+          - /url: "#"
+        - link "📧 联系我" [ref=e13] [cursor=pointer]:
+          - /url: "#contact"
+    - generic [ref=e15]: 向下探索
+  - generic [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19] [cursor=pointer]:
+        - generic [ref=e20]: 🎓
+        - generic [ref=e21]: 教育背景
+        - generic [ref=e22]: 重庆邮电大学 · 智能机器人 · 本科
+        - generic [ref=e23]: 2024.09 —— 2028.06
+        - list [ref=e24]:
+          - listitem [ref=e25]: ▸ 系统修习数电、模电、机械控制、单片机、电路设计等核心课程
+          - listitem [ref=e26]: ▸ 结合课程设计、专业仿真及硬件实操项目，积累控制系统建模经验
+          - listitem [ref=e27]: ▸ 具备扎实的仿真分析与电路调试经验，工程实操能力良好
+        - generic [ref=e28]: 收起 ▴
+      - generic [ref=e29] [cursor=pointer]:
+        - generic [ref=e30]: 💻
+        - generic [ref=e31]: 专业技能
+        - generic [ref=e32]: 硬核技术 · 动手实操 · 统筹协作
+        - generic [ref=e33]:
+          - generic [ref=e34]: SolidWorks
+          - generic [ref=e35]: MATLAB
+          - generic [ref=e36]: CAD
+          - generic [ref=e37]: 单片机
+          - generic [ref=e38]: 电路设计
+          - generic [ref=e39]: PD控制
+        - generic [ref=e40]: 点击查看完整技能 →
+    - generic [ref=e41]:
+      - generic [ref=e42] [cursor=pointer]:
+        - generic [ref=e43]: 🚀
+        - generic [ref=e44]: 项目经历
+        - generic [ref=e45]: 2 项核心项目实践
+        - generic [ref=e46]:
+          - generic [ref=e47]: 电路设计焊接
+          - generic [ref=e48]: 数控工作台
+        - generic [ref=e49]: 点击查看项目详情 →
+      - generic [ref=e50] [cursor=pointer]:
+        - generic [ref=e51]: 🏆
+        - generic [ref=e52]: 荣誉 & 自我评价
+        - generic [ref=e53]: 赛场荣誉 · 自我定位
+        - generic [ref=e54]:
+          - generic [ref=e55]: 110米栏
+          - generic [ref=e56]: 4×100接力
+          - generic [ref=e57]: CET-4
+        - generic [ref=e58]: 点击查看详情 →
+    - generic [ref=e59]:
+      - generic [ref=e60] [cursor=pointer]:
+        - generic [ref=e61]: 👥
+        - generic [ref=e62]: 在校经历
+        - generic [ref=e63]: 团学会兼职副书记 · 体育部负责人
+        - generic [ref=e64]:
+          - generic [ref=e65]: 统筹管理
+          - generic [ref=e66]: 活动落地
+          - generic [ref=e67]: 团队协作
+        - generic [ref=e68]: 点击查看经历详情 →
+      - generic [ref=e69] [cursor=pointer]:
+        - generic [ref=e70]: 📬
+        - generic [ref=e71]: 联系方式
+        - generic [ref=e72]: 欢迎随时联系交流
+        - generic [ref=e73]:
+          - generic [ref=e74]: 📱
+          - generic [ref=e75]: "17823049752"
+          - button "✓ 已复制" [active] [ref=e94]
+        - generic [ref=e77]:
+          - generic [ref=e78]: ✉️
+          - generic [ref=e79]: 1276529724@qq.com
+          - button "复制" [ref=e80]
+  - generic [ref=e81]: © 2026 冯宇豪 · 重庆邮电大学智能机器人专业 · 用心创造
+  - generic:
+    - generic:
+      - button "✕"
+      - generic: 专业技能
+      - generic:
+        - listitem: ▸ 硬核技控：熟练运用 CAD、SolidWorks 进行绘图建模，完成气缸零件建模与整体装配图绘制，掌握机械结构设计基础、单片机与自动化核心理论
+        - listitem: ▸ 实操落地：熟悉电路设计、焊接与调试技术，具备扎实动手能力，可独立排查基础硬件故障
+        - listitem: ▸ 统筹执行：具备活动统筹、团队协调能力，擅长分工落地工作，执行力强，高效完成各项事务
+        - listitem: ▸ 抗压协作：自律踏实、心态沉稳，长期团队竞技经历塑造了优秀的抗压能力与团队协作素养
+        - listitem: ▸ 外语能力：已通过大学英语四级（CET-4），具备良好的英语读写能力，可读懂专业基础英文资料
+  - generic [ref=e82]: 已复制到剪贴板 ✓
